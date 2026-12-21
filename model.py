@@ -36,8 +36,11 @@ def exp_shifted(logits):
     # TODO: shift each row of logits by its max and return elementwise exp
     return(np.exp(logits - np.max(logits, axis = 1, keepdims = True)))
 
-# Step 5 - stable_softmax (not yet solved)
-# TODO: implement
+# Step 5 - stable_softmax
+def stable_softmax(logits):
+    # TODO: Compute a numerically stable softmax row-wise over (N, C) logits.
+    E = exp_shifted(logits)
+    return(E/row_sum(E))
 
 # Step 6 - one_hot (not yet solved)
 # TODO: implement
