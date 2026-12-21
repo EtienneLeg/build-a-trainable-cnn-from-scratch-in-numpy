@@ -60,8 +60,10 @@ def cross_entropy_loss(probs, labels, eps=1e-12):
     M = gather_true_class_probs(probs,labels)
     return(-np.mean(np.log(np.maximum(M,eps))))
 
-# Step 9 - accuracy (not yet solved)
-# TODO: implement
+# Step 9 - accuracy
+def accuracy(logits_or_probs, labels):
+    # TODO: return the fraction of rows whose argmax matches the integer label.
+    return(np.mean(argmax_rows(logits_or_probs) == labels))
 
 # Step 10 - he_std (not yet solved)
 # TODO: implement
