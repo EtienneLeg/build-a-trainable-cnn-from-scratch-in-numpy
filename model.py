@@ -42,8 +42,10 @@ def stable_softmax(logits):
     E = exp_shifted(logits)
     return(E/row_sum(E))
 
-# Step 6 - one_hot (not yet solved)
-# TODO: implement
+# Step 6 - one_hot
+def one_hot(labels, num_classes):
+    # TODO: convert integer labels into a (N, num_classes) one-hot float matrix
+     return np.eye(num_classes, dtype=float)[labels]
 
 # Step 7 - gather_true_class_probs (not yet solved)
 # TODO: implement
