@@ -94,8 +94,24 @@ def output_spatial_size(input_size, kernel, stride, padding):
     # TODO: return the conv/pool output spatial dimension from input_size, kernel, stride, padding
     return(int((input_size + 2 * padding - kernel)/stride + 1))
 
-# Step 15 - im2col (not yet solved)
-# TODO: implement
+# Step 15 - im2col
+def im2col(images, kernel_h, kernel_w, stride, padding):
+    # TODO: Unroll overlapping patches of a 4D image tensor into a 2D column matrix.
+    N, C, H, W = images.shape
+    padded = pad_2d(images, padding)
+    out_h = output_spatial_size(H, kernel_h, stride, padding)
+    out_w = output_spatial_size(W, kernel_w, stride, padding)
+
+    cols = np.empty((N, out_h, out_w, C, kernel_h, kernel_w), dtype=images.dtype)
+    for oh in range(out_h):
+        h_start = oh * stride
+        for ow in range(out_w):
+            w_start = ow * stride
+            cols[:, oh, ow, :, :, :] = padded[
+                :, :, h_start : h_start + kernel_h, w_start : w_start + kernel_w
+            ]
+
+    return cols.reshape(N * out_h * out_w, C * kernel_h * kernel_w)
 
 # Step 16 - col2im (not yet solved)
 # TODO: implement
