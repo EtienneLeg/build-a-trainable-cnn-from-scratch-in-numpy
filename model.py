@@ -113,8 +113,29 @@ def im2col(images, kernel_h, kernel_w, stride, padding):
 
     return cols.reshape(N * out_h * out_w, C * kernel_h * kernel_w)
 
-# Step 16 - col2im (not yet solved)
-# TODO: implement
+# Step 16 - col2im
+import numpy as np
+
+
+def col2im(cols, input_shape, kernel_h, kernel_w, stride, padding):
+    N, C, H, W = input_shape
+    out_h = output_spatial_size(H, kernel_h, stride, padding)
+    out_w = output_spatial_size(W, kernel_w, stride, padding)
+
+    patches = cols.reshape(N, out_h, out_w, C, kernel_h, kernel_w)
+    padded = np.zeros((N, C, H + 2 * padding, W + 2 * padding), dtype=cols.dtype)
+
+    for oh in range(out_h):
+        h_start = oh * stride
+        for ow in range(out_w):
+            w_start = ow * stride
+            padded[
+                :, :, h_start : h_start + kernel_h, w_start : w_start + kernel_w
+            ] += patches[:, oh, ow, :, :, :]
+
+    if padding == 0:
+        return padded
+    return padded[:, :, padding : padding + H, padding : padding + W]
 
 # Step 17 - conv2d_forward (not yet solved)
 # TODO: implement
